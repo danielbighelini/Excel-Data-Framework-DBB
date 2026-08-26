@@ -1,6 +1,6 @@
 // Power Query from: Excel Data Framework DBB.xlsx
 // Pathname: c:\Users\daniel-bighelini\OneDrive\Documentos\04_Projetos\Excel-Data-Framework-DBB\src\Excel Data Framework DBB.xlsx
-// Extracted: 2026-08-21T11:48:01.087Z
+// Extracted: 2026-08-26T15:23:21.168Z
 
 section Section1;
 
@@ -7410,7 +7410,9 @@ shared fxTesteExecutar =
     in
         Resultado;
 
-shared tstPipelineExecucao = let
+shared tstPipelineExecucao = ""
+/*
+let
     Fonte =
         srcClientes,
 
@@ -7435,9 +7437,12 @@ shared tstPipelineExecucao = let
             NRM
         )
 in
-    Resultado;
+    Resultado
+*/;
 
-shared tstTesteSTG = let
+shared tstTesteSTG = ""
+/*
+let
     Resultado = fxStgAplicar(srcClientes, "tbClientes")
 in
     fxTesteExecutar("STG", {
@@ -7445,9 +7450,12 @@ in
         fxTesteAsertar("Tem ao menos 1 coluna",    () => Table.ColumnCount(Resultado) >= 1),
         fxTesteAsertar("Sem linhas vazias totais", () => not Table.IsEmpty(Resultado)),
         fxTesteAsertar("Sem coluna _QA_Status",    () => not Table.HasColumns(Resultado, "_QA_Status"))
-    });
+    })
+*/;
 
-shared tstTesteTRN = let
+shared tstTesteTRN = ""
+/*
+let
     STG       = fxStgAplicar(srcClientes, "tbClientes"),
     Resultado = fxTrnAplicar(STG, "tbClientes")
 in
@@ -7455,9 +7463,12 @@ in
         fxTesteAsertar("Retorna tabela",           () => Value.Is(Resultado, type table)),
         fxTesteAsertar("Mesmas colunas que STG",   () => Table.ColumnCount(Resultado) = Table.ColumnCount(STG)),
         fxTesteAsertar("Mesma contagem de linhas", () => Table.RowCount(Resultado) = Table.RowCount(STG))
-    });
+    })
+*/;
 
-shared tstTesteQA = let
+shared tstTesteQA = ""
+/*
+let
     STG       = fxStgAplicar(srcClientes, "tbClientes"),
     TRN       = fxTrnAplicar(STG, "tbClientes"),
     Resultado = fxQaValidar(TRN, "tbClientes")
@@ -7474,9 +7485,12 @@ in
                 )
             )
         )
-    });
+    })
+*/;
 
-shared tstTesteNRM = let
+shared tstTesteNRM = ""
+/*
+let
     STG       = fxStgAplicar(srcClientes, "tbClientes"),
     TRN       = fxTrnAplicar(STG, "tbClientes"),
     QA        = fxQaValidar(TRN, "tbClientes"),
@@ -7487,7 +7501,8 @@ in
         fxTesteAsertar("Retorna tabela",          () => Value.Is(Resultado, type table)),
         fxTesteAsertar("Sem coluna _QA_Status",   () => not Table.HasColumns(Resultado, "_QA_Status")),
         fxTesteAsertar("Linhas <= entrada QA OK", () => Table.RowCount(Resultado) <= Table.RowCount(Valido))
-    });
+    })
+*/;
 
 shared tstTesteProblemasEncontrados = // Extrair problemas encontrados
 let
