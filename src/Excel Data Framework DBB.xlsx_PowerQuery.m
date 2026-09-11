@@ -1,6 +1,6 @@
 // Power Query from: Excel Data Framework DBB.xlsx
 // Pathname: c:\Users\daniel-bighelini\OneDrive\Documentos\04_Projetos\Excel-Data-Framework-DBB\src\Excel Data Framework DBB.xlsx
-// Extracted: 2026-08-26T15:23:21.168Z
+// Extracted: 2026-09-11T20:19:04.758Z
 
 section Section1;
 
@@ -2554,28 +2554,26 @@ shared diagConsultasPQ = let
 
     Fonte = List.Buffer(srcObjetosPowerQuery),
 
-    //-------------------------------------------------------------------------
-    // Transformação mínima: Nome + Categoria
-    //-------------------------------------------------------------------------
     ComCategoria = Table.AddColumn(
         Table.FromList(Fonte, Splitter.SplitByNothing(), {"Nome"}),
         "Categoria",
-        each 
+        each
             let
                 Prefixo = fxObjetoIdentificarPrefixo([Nome]),
-                CategoriaRecord = Record.FieldOrDefault(
-                    cfgCategoriasPowerQuery,
-                    Prefixo,
-                    [Categoria = "Qualquer"]
-                )
+                CategoriaRecord =
+                    if Prefixo = null then
+                        [Categoria = "Qualquer"]
+                    else
+                        Record.FieldOrDefault(
+                            cfgCategoriasPowerQuery,
+                            Prefixo,
+                            [Categoria = "Qualquer"]
+                        )
             in
                 CategoriaRecord[Categoria],
         type text
     ),
 
-    //-------------------------------------------------------------------------
-    // Ordenação final
-    //-------------------------------------------------------------------------
     Resultado = Table.Sort(
         ComCategoria,
         {{"Categoria", Order.Ascending}, {"Nome", Order.Ascending}}
