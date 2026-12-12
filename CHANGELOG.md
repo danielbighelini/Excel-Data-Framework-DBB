@@ -1,3 +1,10 @@
+## [1.6.4](https://github.com/danielbighelini/Excel-Data-Framework-DBB/compare/v1.6.3...v1.6.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* descrição da correção ([817d31a](https://github.com/danielbighelini/Excel-Data-Framework-DBB/commit/817d31a2ddb735d5bc5068abda267d9b607ed0b3))
+
 ## [1.6.3](https://github.com/danielbighelini/Excel-Data-Framework-DBB/compare/v1.6.2...v1.6.3) (2026-09-11)
 
 
