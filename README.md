@@ -10,6 +10,8 @@ Diferente de soluções baseadas em consultas isoladas, o framework utiliza um *
 
 O código-fonte Power Query (`.m`) e a documentação são disponibilizados publicamente para inspeção e avaliação técnica. O **projeto Excel completo (`.xlsx`) e demais componentes da distribuição comercial são fornecidos exclusivamente aos usuários licenciados**.
 
+> **Quer o projeto completo?** Veja planos, garantia e o que está incluído na [página oficial do Excel Data Framework DBB](https://danielbighelini.github.io/Excel-Data-Framework-DBB/).
+
 ---
 
 # O problema
