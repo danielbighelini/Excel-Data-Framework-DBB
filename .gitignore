@@ -38,3 +38,6 @@ AGENTS.md
 # Yarn Plug'n'Play generated artifacts
 .pnp.cjs
 .pnp.loader.mjs
+
+# Pacotes de entrega (produto pago, fora do Git)
+releases/
