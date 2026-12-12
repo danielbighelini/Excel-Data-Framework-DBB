@@ -501,7 +501,7 @@
             <li>Uso em projetos próprios e de clientes</li>
             <li>Suporte por e-mail</li>
           </ul>
-          <a class="btn buy-btn" href="#" data-plan="Profissional">Comprar agora</a>
+          <a class="btn buy-btn" href="https://pay.hotmart.com/Q108925033M" data-plan="Profissional" target="_blank" rel="noopener">Comprar agora</a>
           <p class="buy-msg" role="status"></p>
         </article>
         <article class="plan">
@@ -634,7 +634,7 @@
   });
 
   // Botões de compra (links de checkout serão inseridos)
-  document.querySelectorAll('.buy-btn').forEach(function(btn){
+  document.querySelectorAll('.buy-btn[href="#"]').forEach(function(btn){
     btn.addEventListener('click', function(e){
       e.preventDefault();
       var msg = btn.parentElement.querySelector('.buy-msg');
